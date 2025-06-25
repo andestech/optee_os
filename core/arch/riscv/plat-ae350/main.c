@@ -13,6 +13,8 @@
 static struct ns16550_data console_data __nex_bss;
 
 register_ddr(DRAM_BASE, DRAM_SIZE);
+
+#ifdef CFG_16550_UART
 register_phys_mem_pgdir(MEM_AREA_IO_SEC, UART2_BASE, UART2_REG_SIZE);
 
 void plat_console_init(void)
@@ -21,6 +23,7 @@ void plat_console_init(void)
 		     IO_WIDTH_U8, UART2_REG_SHIFT);
 	register_serial_console(&console_data.chip);
 }
+#endif /* CFG_16550_UART */
 
 #ifdef CFG_RISCV_PLIC
 void boot_primary_init_intc(void)
