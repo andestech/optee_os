@@ -227,6 +227,7 @@ END_FUNC vector_fiq_entry
 FUNC thread_vector_table , : , .identity_map, , nobti
 	.option push
 	.option norvc
+	.option no16bit
 	j   vector_std_abi_entry
 	j   vector_fast_abi_entry
 	j   .
