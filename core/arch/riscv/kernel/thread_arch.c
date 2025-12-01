@@ -131,8 +131,11 @@ void thread_scall_handler(struct thread_scall_regs *regs)
 
 	if (!sess->handle_scall(regs)) {
 		setup_unwind_user_mode(regs);
-		thread_exit_user_mode(regs->a0, regs->a1, regs->a2,
-				      regs->a3, regs->sp, regs->ra,
+		thread_exit_user_mode((unsigned long)(int32_t)regs->a0,
+				      (unsigned long)(int32_t)regs->a1,
+				      (unsigned long)(int32_t)regs->a2,
+				      (unsigned long)(int32_t)regs->a3,
+				      regs->sp, regs->ra,
 				      regs->status);
 	}
 }
@@ -263,10 +266,10 @@ void thread_alloc_and_run(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
 static void copy_a0_to_a3(struct thread_ctx_regs *regs, uint32_t a0,
 			  uint32_t a1, uint32_t a2, uint32_t a3)
 {
-	regs->a0 = a0;
-	regs->a1 = a1;
-	regs->a2 = a2;
-	regs->a3 = a3;
+	regs->a0 = (unsigned long)(int32_t)a0;
+	regs->a1 = (unsigned long)(int32_t)a1;
+	regs->a2 = (unsigned long)(int32_t)a2;
+	regs->a3 = (unsigned long)(int32_t)a3;
 }
 
 static bool is_from_user(unsigned long status)

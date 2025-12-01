@@ -58,6 +58,7 @@ FUNC syscall_panic , :
 	li	a1, 1  /* panic = true */
 	mv	a2, a0  /* code */
 	li	a0, TEE_ERROR_TARGET_DEAD
+	sext.w	a0, a0
 	mv	a3, t0 /* pointer to struct thread_scall_regs */
 	j	scall_sys_return_helper
 END_FUNC syscall_panic
